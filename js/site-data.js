@@ -60,11 +60,16 @@ window.SITE_DATA = {
         allLink: 'مشاهده هر ۱۱ پروژه در آرشیو <span>←</span>'
       },
       process: {
-        title: 'سوابق اجرایی و پایپ‌لاین'
+        title: 'سوابق کاری'
       },
       skills: {
-        title: 'تخصص‌ها و مهارت‌ها به تفکیک حوزه',
-        subtitle: 'بررسی جزئیات فنی، نرم‌افزارها و کارنامه اجرایی در ۴ حوزه تخصصی مجزا'
+        title: 'تخصص‌ها و ابزارها'
+      },
+      graph: {
+        title: 'معماری پایپ‌لاین یکپارچه'
+      },
+      dossier: {
+        title: 'کارنامه اجرایی و پروژه‌ها'
       },
       contact: {
         eyebrow: 'لنگرود، گیلان · آماده همکاری تجاری، ریموت و بین‌المللی B2B',
@@ -143,11 +148,16 @@ window.SITE_DATA = {
         allLink: 'BROWSE ALL 11 PROJECTS <span>→</span>'
       },
       process: {
-        title: 'EXPERIENCE & PIPELINE'
+        title: 'CAREER EXPERIENCE'
       },
       skills: {
-        title: 'DISCIPLINES & FULL RESUME',
-        subtitle: 'Dedicated deep dive into every technical domain, toolset, and shipped project'
+        title: 'DISCIPLINES & STACK'
+      },
+      graph: {
+        title: 'END-TO-END PIPELINE'
+      },
+      dossier: {
+        title: 'SHIPPED DOSSIER'
       },
       contact: {
         eyebrow: 'LANGROUD, IRAN · AVAILABLE FOR COMMERCIAL & INTERNATIONAL B2B',
@@ -464,329 +474,209 @@ window.SITE_DATA = {
     }
   ],
 
-  chapters: [
+  /* ── PATTERN 4: ASYMMETRIC VISUAL BENTO (SKILLS & STACK ONLY) ── */
+  bento: [
     {
-      id: 'ch-web',
-      code: '01 // WEB & 3D',
+      id: 'web',
+      span: 'wide',
+      visual: 'fps',
       cursor: 'WEB',
       fa: {
-        nav: 'وب و سه‌بعدی',
-        title: 'برنامه‌نویسی وب، فرانت‌اند و مهندسی نرم‌افزار',
-        lead: 'ساخت رابط‌های کاربری مدرن، پلتفرم‌های تعاملی سه‌بعدی زیر ۵ مگابایت با نرخ ۶۰ فریم روی موبایل، زیرساخت‌های ریل‌تایم و پایپ‌لاین‌های هوش مصنوعی.',
-        blocks: [
-          {
-            label: '// فرانت‌اند و وب سه‌بعدی (Front-End & 3D Web)',
-            items: [
-              'تسلط بر React 19، TypeScript، Vite و Tailwind CSS در ساختارهای مدرن UI/UX',
-              'طراحی سبک‌های Minimalist، Bento-Grid، Dark Mode و Glassmorphic (الهام‌گرفته از One UI و Material Design)',
-              'توسعه وب‌سایت‌های تعاملی سه‌بعدی با Three.js و React Three Fiber (R3F)',
-              'بهینه‌سازی WebGL برای اجرای روان با حجم زیر ۵ مگابایت و نرخ فریم 60fps روی موبایل'
-            ]
-          },
-          {
-            label: '// سمت سرور و زیرساخت (Back-End & DevOps)',
-            items: [
-              'توسعه API و سرورهای پرسرعت با Node.js، Express، Fastify و WebSockets',
-              'مدیریت سرورهای لینوکس (Linux) از طریق SSH و VS Code',
-              'راه‌اندازی پایپ‌لاین‌های CI/CD، کار حرفه‌ای با Git و GitHub',
-              'ساخت خروجی‌های اپلیکیشن اندروید (Android Builds) و پنل‌های کاربری'
-            ]
-          },
-          {
-            label: '// هوش مصنوعی و اتوماسیون (AI & Agentic Pipelines)',
-            items: [
-              'ساخت رابط‌های کاربری اختصاصی و ابزارهای مبتنی بر هوش مصنوعی',
-              'استقرار و تنظیم مدل‌های هوش مصنوعی به‌صورت محلی (Local AI)',
-              'طراحی پایپ‌لاین‌های خودکار تولید محتوا و کدنویسی عامل‌محور (Agentic Coding)'
-            ]
-          }
-        ],
-        highlightsTitle: '// پروژه‌های شاخص وب و نرم‌افزار',
-        highlights: [
-          { name: 'cgimani.ir', desc: 'پورتفولیوی تعاملی Full-Stack و سینمایی با تم مشکی-قرمز و Three.js', url: 'https://cgimani.ir' },
-          { name: 'fatemehshafiee.com', desc: 'پلتفرم آموزشی مینیمال Bento-Grid، Mobile-First، لایسنسینگ SpotPlayer و تایید پرداخت کارت‌به‌کارت', url: 'https://fatemehshafiee.com' },
-          { name: 'طلایار (TalaYar)', desc: 'معماری وب‌اپلیکیشن SaaS برای عکاسی لوکس محصولات جواهرات با هوش مصنوعی' },
-          { name: 'Planner-Pro & survive-the-arena', desc: 'اپلیکیشن PWA برنامه‌ریز وظایف و عادت‌ها با تقویم جلالی، CI/CD و آماده‌سازی حساب کافه‌بازار' },
-          { name: 'gamet1.cgimani.ir و بازی‌های چندنفره', desc: 'نمونه اولیه شبیه‌ساز شهری سه‌بعدی + بازی‌های اجتماعی ریل‌تایم با Node.js، Fastify و WebSockets', url: 'https://gamet1.cgimani.ir' },
-          { name: 'کنترل از راه دور PC با اندروید', desc: 'سیستم اختصاصی مانیتورینگ و کنترل از راه دور کامپیوتر متصل به اپلیکیشن اندروید' }
-        ]
+        code: '01 // WEB & 3D',
+        title: 'مهندسی وب و سه‌بعدی تعاملی',
+        desc: 'رابط‌های مدرن Minimalist / Bento-Grid، اپلیکیشن‌های WebGL زیر ۵ مگابایت با نرخ ۶۰ فریم، بک‌اند ریل‌تایم و Local AI.',
+        tags: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'Three.js / R3F', 'Node & Fastify', 'WebSockets', 'Linux / CI-CD', 'Local AI']
       },
       en: {
-        nav: 'WEB & 3D',
-        title: 'WEB ENGINEERING, FRONT-END & 3D WEB',
-        lead: 'Building modern interfaces, interactive 3D WebGL platforms under 5MB at 60fps on mobile, real-time backends, and Local AI automation pipelines.',
-        blocks: [
-          {
-            label: '// FRONT-END & 3D WEB',
-            items: [
-              'React 19, TypeScript, Vite & Tailwind CSS with modern UI/UX architectures',
-              'Minimalist, Bento-Grid, Dark Mode & Glassmorphic systems (inspired by One UI & Material Design)',
-              'Interactive 3D web applications using Three.js & React Three Fiber (R3F)',
-              'WebGL performance engineering under 5MB at a locked 60fps on mobile devices'
-            ]
-          },
-          {
-            label: '// BACK-END & INFRASTRUCTURE',
-            items: [
-              'High-speed APIs & real-time servers with Node.js, Express, Fastify & WebSockets',
-              'Linux server administration via SSH & VS Code',
-              'Automated CI/CD pipelines, Git & GitHub workflows',
-              'Android application builds & custom user dashboards'
-            ]
-          },
-          {
-            label: '// AI & AUTOMATION PIPELINES',
-            items: [
-              'Custom AI interfaces, SaaS workflows & creative tooling',
-              'Deploying and tuning Local AI models on private hardware',
-              'Automated content pipelines & Agentic Coding workflows'
-            ]
-          }
-        ],
-        highlightsTitle: '// SHIPPED WEB & SOFTWARE WORK',
-        highlights: [
-          { name: 'cgimani.ir', desc: 'Cinematic Full-Stack interactive portfolio showcasing CGI/VFX & 3D Web', url: 'https://cgimani.ir' },
-          { name: 'fatemehshafiee.com', desc: 'Mobile-First Bento-Grid learning platform with SpotPlayer licensing & card-to-card payment verification', url: 'https://fatemehshafiee.com' },
-          { name: 'TalaYar (AI SaaS)', desc: 'SaaS architecture for luxury jewelry studio photography powered by AI' },
-          { name: 'Planner-Pro & survive-the-arena', desc: 'Jalali-calendar task & habit PWA on GitHub with CI/CD & Cafe Bazaar release prep' },
-          { name: 'gamet1.cgimani.ir & Multiplayer', desc: '3D city simulation prototype + real-time multiplayer social games via Node.js, Fastify & WebSockets', url: 'https://gamet1.cgimani.ir' },
-          { name: 'Android Remote PC Control', desc: 'Custom remote PC monitoring and control system linked to an Android companion app' }
-        ]
+        code: '01 // WEB & 3D',
+        title: 'WEB & 3D ENGINEERING',
+        desc: 'Minimalist & Bento-Grid UIs, mobile WebGL apps under 5MB at 60fps, real-time backends, and Local AI workflows.',
+        tags: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'Three.js / R3F', 'Node & Fastify', 'WebSockets', 'Linux / CI-CD', 'Local AI']
       }
     },
     {
-      id: 'ch-cgi',
-      code: '02 // CGI & VFX',
+      id: 'cgi',
+      span: 'normal',
+      visual: 'viewport',
       cursor: '3D',
       fa: {
-        nav: 'CGI و VFX',
-        title: 'گرافیک کامپیوتری، سه‌بعدی و جلوه‌های بصری',
-        lead: 'بیش از ۶ سال تجربه تولید محتوای سه‌بعدی و جلوه‌های بصری سینمایی، از مدل‌سازی و نودهای هندسی تا شبیه‌سازی و VFX میدانی روی لوکیشن‌های واقعی.',
-        blocks: [
-          {
-            label: '// Blender (سطح پیشرفته / Advanced)',
-            items: [
-              'مدل‌سازی دقیق (Modeling) و طراحی محیط‌های سینمایی (Environment Design)',
-              'نودهای هندسی (Geometry Nodes) برای سیستم‌های رویه‌ای و افکت‌ها',
-              'ساخت متریال‌های فیزیکی (PBR) و نورپردازی و رندرینگ سینمایی'
-            ]
-          },
-          {
-            label: '// Unreal Engine 5 (کاربردی تا نیمه‌حرفه‌ای)',
-            items: [
-              'ساخت انیمیشن‌های ریل‌تایم و طراحی محیط‌های سه‌بعدی',
-              'پروژه‌های تجسم‌سازی معماری (ArchViz) با نورپردازی ریل‌تایم',
-              'کار با Blueprints در سطح مقدماتی برای تعامل و سکانس‌ها'
-            ]
-          },
-          {
-            label: '// 3ds Max, Maya & Houdini (شبیه‌سازی FX)',
-            items: [
-              '3ds Max & Maya (پروژه‌ای): کار با پلاگین‌های شبیه‌سازی TyFlow و Phoenix FD',
-              'Houdini (مبتدی): شبیه‌سازی افکت‌های حجمی و دینامیکی (باد، آب و انفجار)',
-              'اجرای VFX میدانی ترکینگ‌شده روی لوکیشن‌های واقعی ایران'
-            ]
-          }
-        ],
-        highlightsTitle: '// VFX میدانی واقعی (کلیک برای پخش مستقیم)',
-        highlights: [
-          { name: 'برج میلاد تهران', desc: 'شبیه‌سازی پارچه غول‌پیکر و ترکینگ دوربین روی برج میلاد در کمتر از ۳ ساعت', videoId: 'milad-cloth' },
-          { name: 'کوه و استخر لاهیجان', desc: 'دگرگونی کوه لاهیجان با جرثقیل سه‌بعدی غول‌پیکر و کامپوزیتینگ کامل', videoId: 'lahijan-crane' },
-          { name: 'ترکینگ پهپاد و نمای انفجاری', desc: 'مچ‌موینگ فوتیج هوایی و رندر سینمایی نمای انفجاری سه‌بعدی', videoId: 'drone-matchmove' },
-          { name: 'پل خشتی لنگرود و میدان قزوین', desc: 'تولید و اجرای جلوه‌های بصری ترکینگ‌شده روی لوکیشن‌های شهری و تاریخی واقعی', videoId: 'cloth-challenge' }
-        ]
+        code: '02 // CGI & VFX',
+        title: 'سه‌بعدی و جلوه‌های بصری',
+        desc: 'مدل‌سازی، Geometry Nodes، متریال PBR، رندر ریل‌تایم و شبیه‌سازی‌های دینامیکی.',
+        tags: ['Blender (پیشرفته)', 'Unreal Engine 5', '3ds Max · TyFlow', 'Phoenix FD', 'Houdini FX']
       },
       en: {
-        nav: 'CGI & VFX',
-        title: 'CGI, 3D PRODUCTION & VISUAL EFFECTS',
-        lead: '6+ years of cinema-grade 3D & VFX production — from procedural Geometry Nodes and PBR rendering to on-location tracked VFX on real landmarks.',
-        blocks: [
-          {
-            label: '// BLENDER (ADVANCED)',
-            items: [
-              'Hard-surface & organic Modeling and cinematic Environment Design',
-              'Procedural Geometry Nodes systems and physical simulations',
-              'Physically Based Rendering (PBR) materials & Cycles cinematic lighting'
-            ]
-          },
-          {
-            label: '// UNREAL ENGINE 5 (PRODUCTION)',
-            items: [
-              'Real-time cinematics, sequencer animation & environment design',
-              'Architectural Visualization (ArchViz) with real-time lighting',
-              'Foundational Blueprints scripting for interactive scenes'
-            ]
-          },
-          {
-            label: '// 3DS MAX, MAYA & HOUDINI (FX SIMULATIONS)',
-            items: [
-              '3ds Max & Maya (Project-based): TyFlow & Phoenix FD simulations',
-              'Houdini (Foundations): Volumetric & dynamic FX (wind, water, explosions)',
-              'End-to-end on-location camera tracking and live-action integration'
-            ]
-          }
-        ],
-        highlightsTitle: '// ON-LOCATION TRACKED VFX (CLICK TO PLAY)',
-        highlights: [
-          { name: 'Milad Tower Tehran', desc: 'Giant cloth simulation tracked onto Milad Tower in under 3 hours', videoId: 'milad-cloth' },
-          { name: 'Lahijan Mountain & Pool', desc: 'Giant 3D crane VFX breakdown tracked onto real Lahijan footage', videoId: 'lahijan-crane' },
-          { name: 'Drone Matchmoving Breakdown', desc: 'Aerial matchmoving and 3D exploded-view VFX in Blender', videoId: 'drone-matchmove' },
-          { name: 'Langroud Bridge & Qazvin Square', desc: 'Real-world urban & heritage on-location tracked VFX productions', videoId: 'cloth-challenge' }
-        ]
+        code: '02 // CGI & VFX',
+        title: 'CGI, 3D & VFX',
+        desc: 'Modeling, Geometry Nodes, PBR lookdev, real-time Unreal cinematics & physical FX simulations.',
+        tags: ['Blender (Advanced)', 'Unreal Engine 5', '3ds Max · TyFlow', 'Phoenix FD', 'Houdini FX']
       }
     },
     {
-      id: 'ch-cinema',
-      code: '03 // CINEMA & POST',
+      id: 'cinema',
+      span: 'normal',
+      visual: 'viewfinder',
       cursor: 'CAM',
       fa: {
-        nav: 'فیلم‌برداری و پست',
-        title: 'فیلم‌برداری، نورپردازی، پهپاد و پست‌پروداکشن',
-        lead: 'بیش از ۴ سال تجربه میدانی و آتلیه‌ای؛ کنترل کامل روی دوربین، نور، هلی‌شات و اصلاح رنگ برای خروجی بی‌نقص در تدوین و ادغام VFX.',
-        blocks: [
-          {
-            label: '// تجهیزات فیلم‌برداری و نورپردازی (4+ Years)',
-            items: [
-              'فیلم‌برداری و عکاسی حرفه‌ای با دوربین‌های سری Sony FX3 و Sony A7 III',
-              'نورپردازی مستقل صحنه برای پروژه‌های تبلیغاتی، صنعتی و مصاحبه',
-              'تصویربرداری هوایی با پهپادهای DJI و پرواز FPV برای نماهای سینمایی'
-            ]
-          },
-          {
-            label: '// کامپوزیتینگ و رنگ (After Effects & DaVinci)',
-            items: [
-              'After Effects (سطح متوسط): کامپوزیتینگ ویدیوهای سه‌بعدی، جلوه‌های ویژه استاندارد و موشن گرافیک',
-              'DaVinci Resolve (سطح متوسط): تنظیم رنگ (Color Correction)، کالر گریدینگ سینمایی و مدیریت رنگ'
-            ]
-          },
-          {
-            label: '// تدوین و گرافیک (Premiere Pro & Photoshop)',
-            items: [
-              'Premiere Pro (سطح متوسط): تدوین ویدیوهای تبلیغاتی، ریلز و تیزرهای صنعتی',
-              'Photoshop (سطح متوسط): ادیت و روتوش عکس، فتومونتاژ و طراحی پوستر و بنر'
-            ]
-          }
-        ],
-        highlightsTitle: '// مزیت پایپ‌لاین تصویربرداری تا VFX',
-        highlights: [
-          { name: 'ضبط مهندسی‌شده برای Tracking', desc: 'تنظیم شاتر، لنز و حرکت دوربین (FX3 / DJI) دقیقاً مطابق نیاز ترکینگ و کامپوزیت بعدی' },
-          { name: 'تحویل کامل تجاری', desc: 'اجرای صفر تا صد تیزرهای تبلیغاتی و صنعتی بدون گسست میان تیم فیلم‌برداری و تیم پست‌پروداکشن' }
-        ]
+        code: '03 // CINEMA & POST',
+        title: 'فیلم‌برداری، پهپاد و پست',
+        desc: 'ضبط استودیویی و هوایی، نورپردازی مستقل، کامپوزیت سه‌بعدی و کالر گریدینگ سینمایی.',
+        tags: ['Sony FX3 & A7 III', 'DJI & FPV Drone', 'After Effects', 'DaVinci Resolve', 'Premiere & Photoshop']
       },
       en: {
-        nav: 'CINEMA & POST',
-        title: 'CINEMATOGRAPHY, DRONE & POST-PRODUCTION',
-        lead: '4+ years of studio and on-location capture — owning camera, lighting, aerial rigs, compositing, and color grading as one unified workflow.',
-        blocks: [
-          {
-            label: '// CAMERAS, LIGHTING & AERIAL (4+ YEARS)',
-            items: [
-              'Commercial cinematography & photography on Sony FX3 & Sony A7 III',
-              'Independent studio lighting for interviews and commercial shoots',
-              'DJI aerial cinematography & FPV drone operations'
-            ]
-          },
-          {
-            label: '// COMPOSITING & COLOR (AE & DAVINCI)',
-            items: [
-              'After Effects (Intermediate): 3D VFX compositing, standard VFX & motion graphics',
-              'DaVinci Resolve (Intermediate): Color Correction, Color Grading & Color Management'
-            ]
-          },
-          {
-            label: '// EDITING & DESIGN (PREMIERE & PHOTOSHOP)',
-            items: [
-              'Premiere Pro (Intermediate): Commercial, industrial & social video editing',
-              'Photoshop (Intermediate): Photo retouching, photomontage, poster & banner design'
-            ]
-          }
-        ],
-        highlightsTitle: '// CAMERA-TO-VFX ADVANTAGE',
-        highlights: [
-          { name: 'Shot for Tracking', desc: 'Shutter, lens, and flight paths planned on set (Sony FX3 / DJI) specifically for clean 3D matchmoving' },
-          { name: 'Single-Owner Delivery', desc: 'Zero handoff friction between cinematography, 3D/VFX compositing, and final commercial color grade' }
-        ]
+        code: '03 // CINEMA & POST',
+        title: 'CINEMA, DRONE & POST',
+        desc: 'On-set shooting, independent lighting, aerial capture, 3D compositing & cinema grading.',
+        tags: ['Sony FX3 & A7 III', 'DJI & FPV Drone', 'After Effects', 'DaVinci Resolve', 'Premiere & Photoshop']
       }
     },
     {
-      id: 'ch-arch',
-      code: '04 // ARCHITECTURE',
+      id: 'arch',
+      span: 'wide',
+      visual: 'blueprint',
       cursor: 'ARC',
       fa: {
-        nav: 'معماری و صنعتی',
-        title: 'معماری، طراحی فضا و پروژه‌های صنعتی B2B',
-        lead: 'ترکیب دانش معماری، طراحی غرفه نمایشگاهی و تجسم‌سازی سه‌بعدی (ArchViz) برای برندهای صنعتی و پروژه‌های ویلایی و مسکونی.',
-        blocks: [
-          {
-            label: '// ابزارهای معماری و ArchViz',
-            items: [
-              'آشنایی و کار در سطح متوسط با Revit و AutoCAD برای طراحی پلان و مستندات',
-              'مدل‌سازی معماری با SketchUp و رندرینگ سریع با Lumion',
-              'تجسم‌سازی فوتورئال و انیمیشن معماری با Blender و Unreal Engine 5'
-            ]
-          },
-          {
-            label: '// شرکت پولادسازه (پروژه جامع B2B)',
-            items: [
-              'مدیریت پلتفرم‌های دیجیتال و وب‌سایت شرکتی (poolad-sazeh.com و poolad-sazeh.ir)',
-              'توسعه پلتفرم کاتالوگ دیجیتال ZLINK',
-              'طراحی غرفه نمایشگاهی در سالن برج میلاد تهران (نهمین نمایشگاه معماری تهران)',
-              'ساخت انیمیشن‌های سه‌بعدی مونتاژ سازه‌های فولادی و موشن گرافیک'
-            ]
-          },
-          {
-            label: '// تیم معماری (پادیر / ایلومینت / تترا کرفت) و پارسینه',
-            items: [
-              'همکاری در گروه ۵ نفره طراحی معماری در پروژه‌های ویلایی، مسکونی، تجاری و محوطه‌سازی',
-              'تهیه پروپوزال و تحلیل سایت ۲۰ پلاک مسکونی در کومله و پروژه‌های چاف و بالاچاف',
-              'تهیه و مدیریت مستندات طراحی معماری برای گروه پارسینه (Parsine Group)'
-            ]
-          }
-        ],
-        highlightsTitle: '// نمونه‌های صنعتی و معماری',
-        highlights: [
-          { name: 'شرکت پولادسازه', desc: 'وب‌سایت، ZLINK، غرفه برج میلاد و انیمیشن سه‌بعدی سازه فولادی', url: 'https://poolad-sazeh.com', videoId: 'poolad-sazeh' },
-          { name: 'پروژه ۲۰ پلاک کومله و چاف', desc: 'تحلیل سایت، پروپوزال و طراحی معماری ویلایی و محوطه‌سازی در تیم ۵ نفره' },
-          { name: 'گروه پارسینه (Parsine Group)', desc: 'تهیه و مدیریت مستندات طراحی معماری' }
-        ]
+        code: '04 // ARCHITECTURE',
+        title: 'معماری، غرفه‌سازی و ArchViz',
+        desc: 'طراحی پلان، تحلیل سایت پروژه‌های مسکونی و ویلایی، طراحی غرفه نمایشگاهی و تجسم‌سازی معماری.',
+        tags: ['Revit', 'AutoCAD', 'SketchUp', 'Lumion', 'ArchViz (UE5/Blender)', 'Exhibition Booths']
       },
       en: {
-        nav: 'ARCHITECTURE',
-        title: 'ARCHITECTURE, SPATIAL DESIGN & INDUSTRIAL B2B',
-        lead: 'Combining architectural planning, exhibition booth design, and photorealistic ArchViz for residential developments and industrial B2B brands.',
-        blocks: [
-          {
-            label: '// ARCHITECTURAL & ARCHVIZ TOOLS',
-            items: [
-              'Revit & AutoCAD (Intermediate) for architectural plans & documentation',
-              'SketchUp for rapid architectural modeling & Lumion for rendering',
-              'Photorealistic ArchViz & animated walkthroughs in Blender & Unreal Engine 5'
-            ]
-          },
-          {
-            label: '// POOLAD SAZEH (END-TO-END B2B)',
-            items: [
-              'Managed corporate web platforms (poolad-sazeh.com & poolad-sazeh.ir)',
-              'Developed the ZLINK digital product catalog platform',
-              'Designed the exhibition booth at Milad Tower Tehran (9th Tehran Architecture Exhibition)',
-              'Produced 3D steel-structure assembly animations & motion graphics'
-            ]
-          },
-          {
-            label: '// PADIR / ILLUMINATE / TETRA CRAFT & PARSINE',
-            items: [
-              '5-person architectural design team across villas, residential, commercial & landscape',
-              'Site analysis & proposal for 20 residential plots in Kumeleh + Chaf & Bala-Chaf villas',
-              'Architectural design documentation management for Parsine Group'
-            ]
-          }
-        ],
-        highlightsTitle: '// INDUSTRIAL & ARCHITECTURAL WORK',
-        highlights: [
-          { name: 'Poolad Sazeh', desc: 'Corporate web, ZLINK, Milad Tower booth & 3D steel assembly CGI', url: 'https://poolad-sazeh.com', videoId: 'poolad-sazeh' },
-          { name: 'Kumeleh 20-Plot & Chaf Villas', desc: 'Site analysis, residential masterplan proposal & villa architecture' },
-          { name: 'Parsine Group', desc: 'Architectural design documentation and technical delivery' }
-        ]
+        code: '04 // ARCHITECTURE',
+        title: 'ARCHITECTURE & ARCHVIZ',
+        desc: 'Architectural planning, residential site analysis, exhibition booth design & photorealistic ArchViz.',
+        tags: ['Revit', 'AutoCAD', 'SketchUp', 'Lumion', 'ArchViz (UE5/Blender)', 'Exhibition Booths']
+      }
+    }
+  ],
+
+  /* ── PATTERN 2: INTERACTIVE NODE GRAPH (SYSTEMS ARCHITECTURE ONLY) ── */
+  nodeGraph: {
+    fa: {
+      hubTitle: 'CGIMANI ENGINE',
+      hubSub: 'پایپ‌لاین یکپارچه End-to-End',
+      hint: 'روی هر نود کلیک یا هاور کنید تا جریان پایپ‌لاین روشن شود',
+      nodes: [
+        { id: 'n1', side: 'left', code: 'IN_01', title: 'ضبط و فیلم‌برداری', sub: 'Sony FX3 · FPV · Lighting', detail: 'ضبط فوتیج میدانی و هوایی با تنظیم دقیق لنز و شاتر برای ترکینگ بی‌نقص در مرحله بعد.' },
+        { id: 'n2', side: 'left', code: 'IN_02', title: 'معماری و کانسپت', sub: 'Revit · AutoCAD · Systems', detail: 'طراحی پلان فضا، ساختار فنی و معماری نرم‌افزار پیش از ورود به تولید.' },
+        { id: 'n3', side: 'right', code: 'OUT_01', title: 'CGI، شبیه‌سازی و رنگ', sub: 'Blender · UE5 · DaVinci', detail: 'مچ‌موینگ دوربین، شبیه‌سازی فیزیک، کامپوزیت After Effects و گرید سینمایی نهایی.' },
+        { id: 'n4', side: 'right', code: 'OUT_02', title: 'وب سه‌بعدی و تحویل B2B', sub: 'React 19 · Three.js · CI/CD', detail: 'توسعه رابط‌های تعاملی ۶۰ فریم، بک‌اند Fastify/WebSockets و استقرار خودکار روی سرور.' }
+      ]
+    },
+    en: {
+      hubTitle: 'CGIMANI ENGINE',
+      hubSub: 'End-to-End Systems Pipeline',
+      hint: 'Hover or click any node to trace the production pipeline',
+      nodes: [
+        { id: 'n1', side: 'left', code: 'IN_01', title: 'LIVE & AERIAL CAPTURE', sub: 'Sony FX3 · FPV · Lighting', detail: 'On-set and aerial cinematography engineered with lens & shutter precision for downstream tracking.' },
+        { id: 'n2', side: 'left', code: 'IN_02', title: 'ARCHITECTURE & BLUEPRINT', sub: 'Revit · AutoCAD · Systems', detail: 'Spatial planning, exhibition geometry, and software systems architecture before production starts.' },
+        { id: 'n3', side: 'right', code: 'OUT_01', title: 'CGI, VFX & FINAL GRADE', sub: 'Blender · UE5 · DaVinci', detail: 'Camera matchmoving, procedural simulation, After Effects compositing & DaVinci color grading.' },
+        { id: 'n4', side: 'right', code: 'OUT_02', title: '3D WEB & B2B DEPLOY', sub: 'React 19 · Three.js · CI/CD', detail: '60fps WebGL front-ends, real-time Fastify/WebSockets backends & automated Linux CI/CD delivery.' }
+      ]
+    }
+  },
+
+  /* ── PATTERN 1: KINETIC EDITORIAL ROWS (SHIPPED PROJECTS DOSSIER ONLY) ── */
+  dossier: [
+    {
+      id: 'd-poolad',
+      poster: 'assets/posters/8sZ5uoEfgAg.webp',
+      videoId: 'poolad-sazeh',
+      url: 'https://poolad-sazeh.com',
+      fa: {
+        num: '01',
+        title: 'شرکت پولادسازه',
+        role: 'B2B · وب · غرفه برج میلاد · CGI صنعتی',
+        detail: 'مدیریت پلتفرم‌های دیجیتال (poolad-sazeh.com و .ir)، توسعه کاتالوگ دیجیتال ZLINK، طراحی غرفه نمایشگاهی در سالن برج میلاد (نهمین نمایشگاه معماری تهران) و ساخت انیمیشن‌های سه‌بعدی مونتاژ سازه‌های فولادی.'
+      },
+      en: {
+        num: '01',
+        title: 'POOLAD SAZEH',
+        role: 'B2B · Web · Milad Booth · Industrial CGI',
+        detail: 'Corporate web platforms (poolad-sazeh.com), ZLINK digital catalog, Milad Tower exhibition booth (9th Tehran Architecture Exhibition), and 3D steel-assembly animations.'
+      }
+    },
+    {
+      id: 'd-fatemeh',
+      poster: 'assets/work-5.webp',
+      url: 'https://fatemehshafiee.com',
+      fa: {
+        num: '02',
+        title: 'پلتفرم فاطمه شفیعی',
+        role: 'React · Bento-Grid · SpotPlayer · Mobile-First',
+        detail: 'طراحی فرانت‌اند مینیمال با چیدمان Bento-Grid، معماری Mobile-First، یکپارچه‌سازی لایسنسینگ دوره‌های SpotPlayer و سیستم تایید پرداخت کارت‌به‌کارت.'
+      },
+      en: {
+        num: '02',
+        title: 'FATEMEH SHAFIEE',
+        role: 'React · Bento-Grid · SpotPlayer · Mobile-First',
+        detail: 'Minimalist Mobile-First Bento-Grid educational platform with SpotPlayer course licensing and custom card-to-card payment verification.'
+      }
+    },
+    {
+      id: 'd-vfx',
+      poster: 'assets/posters/dOdmR72sd00.webp',
+      videoId: 'milad-cloth',
+      fa: {
+        num: '03',
+        title: 'VFX میدانی ایران',
+        role: 'برج میلاد · لاهیجان · پل خشتی لنگرود · قزوین',
+        detail: 'تولید و اجرای جلوه‌های بصری ترکینگ‌شده روی لوکیشن‌های واقعی ایران شامل شبیه‌سازی پارچه غول‌پیکر روی برج میلاد تهران، جرثقیل سه‌بعدی کوه لاهیجان، پل خشتی لنگرود و میدان قزوین.'
+      },
+      en: {
+        num: '03',
+        title: 'ON-LOCATION VFX',
+        role: 'Milad Tower · Lahijan · Langroud · Qazvin',
+        detail: 'Tracked VFX integrated onto real landmarks: giant cloth simulation on Milad Tower Tehran, 3D crane over Lahijan Mountain, Langroud Brick Bridge, and Qazvin Square.'
+      }
+    },
+    {
+      id: 'd-talayar',
+      poster: 'assets/work-9.webp',
+      fa: {
+        num: '04',
+        title: 'طلایار (TalaYar)',
+        role: 'AI SaaS · عکاسی لوکس جواهرات',
+        detail: 'معماری وب‌اپلیکیشن SaaS برای تولید تصاویر تبلیغاتی و عکاسی لوکس محصولات جواهرات با کمک پایپ‌لاین‌های هوش مصنوعی.'
+      },
+      en: {
+        num: '04',
+        title: 'TALAYAR AI SAAS',
+        role: 'SaaS Architecture · Luxury Jewelry AI',
+        detail: 'End-to-end SaaS web application architecture for studio-grade luxury jewelry product photography powered by AI pipelines.'
+      }
+    },
+    {
+      id: 'd-games',
+      poster: 'assets/work-10.webp',
+      url: 'https://gamet1.cgimani.ir',
+      fa: {
+        num: '05',
+        title: 'GameT1، Planner-Pro و اندروید',
+        role: 'Three.js · Fastify · WebSockets · PWA',
+        detail: 'نمونه اولیه شبیه‌ساز شهری سه‌بعدی (gamet1.cgimani.ir)، بازی‌های اجتماعی چندنفره با Fastify و WebSockets، اپلیکیشن PWA تقویم جلالی (Planner-Pro)، survive-the-arena و سیستم کنترل از راه دور PC با اندروید.'
+      },
+      en: {
+        num: '05',
+        title: 'GAMET1, PLANNER-PRO & ANDROID',
+        role: 'Three.js · Fastify · WebSockets · PWA',
+        detail: '3D city simulation prototype (gamet1.cgimani.ir), real-time multiplayer social games (Fastify/WebSockets), Jalali calendar PWA (Planner-Pro), survive-the-arena & remote PC Android controller.'
+      }
+    },
+    {
+      id: 'd-arch',
+      poster: 'assets/work-7.webp',
+      fa: {
+        num: '06',
+        title: 'کومله، چاف و گروه پارسینه',
+        role: 'تیم معماری پادیر / تترا کرفت · مستندات پارسینه',
+        detail: 'همکاری در گروه ۵ نفره طراحی معماری در پروژه‌های ویلایی، مسکونی، تجاری و محوطه‌سازی (تحلیل سایت ۲۰ پلاک مسکونی کومله، چاف و بالاچاف) و تهیه و مدیریت مستندات طراحی معماری گروه پارسینه.'
+      },
+      en: {
+        num: '06',
+        title: 'KUMELEH, CHAF & PARSINE',
+        role: '5-Person Arch Team · 20-Plot Site · Parsine Docs',
+        detail: 'Architectural design & 20-plot residential site analysis in Kumeleh, Chaf & Bala-Chaf villas (Padir / Illuminate / Tetra Craft team), plus Parsine Group architectural documentation.'
       }
     }
   ]

@@ -123,11 +123,16 @@
       })
       .join('');
 
+    const splitNum = $('#split-num');
+    const splitBadge = $('#split-badge');
+    const splitFill = $('#split-bar-fill');
+
     if (hasGSAP && window.ScrollTrigger && !reduceMotion) {
-      gsap.utils.toArray('.p-step').forEach((step) => {
+      const steps = gsap.utils.toArray('.p-step');
+      steps.forEach((step, idx) => {
         gsap.fromTo(
           step,
-          { y: 28, autoAlpha: 0 },
+          { y: 26, autoAlpha: 0 },
           {
             y: 0,
             autoAlpha: 1,
@@ -136,158 +141,252 @@
             scrollTrigger: { trigger: step, start: 'top 88%', once: true }
           }
         );
+        const activate = () => {
+          step.classList.add('active');
+          if (splitNum) splitNum.textContent = String(idx + 1).padStart(2, '0');
+          if (splitBadge && DATA.pipeline[idx]) splitBadge.textContent = DATA.pipeline[idx].num;
+          if (splitFill) splitFill.style.width = `${((idx + 1) / steps.length) * 100}%`;
+        };
         ScrollTrigger.create({
           trigger: step,
-          start: 'top 65%',
-          end: 'bottom 55%',
-          onEnter: () => step.classList.add('active'),
-          onEnterBack: () => step.classList.add('active')
+          start: 'top 62%',
+          end: 'bottom 45%',
+          onEnter: activate,
+          onEnterBack: activate
         });
       });
     }
   }
 
-  let activeStep = 0;
+  /* ── PATTERN 4: ASYMMETRIC VISUAL BENTO ── */
+  function bentoVisualHtml(type) {
+    if (type === 'fps') {
+      return `
+        <span class="vb-vis-label">WEBGL // PERFORMANCE</span>
+        <svg viewBox="0 0 360 120" preserveAspectRatio="none">
+          <path d="M0 90 L360 90 M0 60 L360 60 M0 30 L360 30" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <path class="vb-wave" d="M0 78 Q45 36 90 62 T180 48 T270 56 T360 32"/>
+        </svg>
+        <span class="vb-vis-badge">60 FPS · &lt;5MB</span>
+      `;
+    }
+    if (type === 'viewport') {
+      return `
+        <span class="vb-vis-label">CYCLES // LUMEN VIEWPORT</span>
+        <svg viewBox="0 0 260 120">
+          <polygon points="130,16 184,48 184,96 130,112 76,96 76,48" fill="rgba(255,31,31,0.08)" stroke="rgba(255,31,31,0.65)" stroke-width="1.2"/>
+          <line x1="130" y1="16" x2="130" y2="112" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+          <line x1="76" y1="48" x2="184" y2="96" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+          <line x1="184" y1="48" x2="76" y2="96" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+        </svg>
+        <div class="vb-scan"></div>
+        <span class="vb-vis-badge">PBR · GEO NODES</span>
+      `;
+    }
+    if (type === 'viewfinder') {
+      return `
+        <span class="vb-vf-corner tl"></span><span class="vb-vf-corner tr"></span>
+        <span class="vb-vf-corner bl"></span><span class="vb-vf-corner br"></span>
+        <div class="vb-vf-center"><i></i>SONY FX3 · 4K 60P</div>
+        <span class="vb-vis-badge">FPV · DAVINCI</span>
+      `;
+    }
+    return `
+      <span class="vb-vis-label">CAD // ARCH ELEVATION</span>
+      <svg viewBox="0 0 360 120" preserveAspectRatio="none">
+        <path d="M24 98 L336 98 M60 98 L60 34 L165 34 L165 98 M165 54 L275 54 L275 98 M95 34 L95 98 M130 34 L130 98 M205 54 L205 98 M240 54 L240 98" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.2"/>
+        <path d="M60 34 L165 34 L165 54 L275 54" fill="none" stroke="#ff1f1f" stroke-width="1.8"/>
+      </svg>
+      <span class="vb-vis-badge">REVIT · LUMION</span>
+    `;
+  }
 
-  function renderResumeStage(lang, animate) {
-    const tabsEl = $('#stepper-tabs');
-    const fillEl = $('#stepper-fill');
-    const stageEl = $('#resume-stage');
-    if (!tabsEl || !stageEl || !DATA.chapters) return;
+  function renderBento(lang) {
+    const grid = $('#vbento-grid');
+    if (!grid || !DATA.bento) return;
+    grid.innerHTML = DATA.bento
+      .map((item) => {
+        const copy = item[lang];
+        return `
+          <article class="vb-card ${item.span === 'wide' ? 'wide' : ''}" data-cursor="${item.cursor}">
+            <div class="vb-visual">${bentoVisualHtml(item.visual)}</div>
+            <div class="vb-code">${copy.code}</div>
+            <h3 class="vb-title">${copy.title}</h3>
+            <p class="vb-desc">${copy.desc}</p>
+            <div class="vb-tags">${copy.tags.map((t) => `<span>${t}</span>`).join('')}</div>
+          </article>
+        `;
+      })
+      .join('');
+  }
 
-    const total = DATA.chapters.length;
-    if (activeStep < 0) activeStep = total - 1;
-    if (activeStep >= total) activeStep = 0;
+  /* ── PATTERN 2: INTERACTIVE NODE GRAPH (PIPELINE) ── */
+  function renderNodeGraph(lang) {
+    const wrap = $('#ng-wrap');
+    if (!wrap || !DATA.nodeGraph) return;
+    const g = DATA.nodeGraph[lang];
+    const leftNodes = g.nodes.filter((n) => n.side === 'left');
+    const rightNodes = g.nodes.filter((n) => n.side === 'right');
 
-    tabsEl.innerHTML = DATA.chapters
-      .map((ch, i) => {
-        const copy = ch[lang];
-        const isActive = i === activeStep;
-        return `<button type="button" class="step-btn ${isActive ? 'active' : ''}" role="tab" aria-selected="${isActive}" data-step="${i}" data-cursor="${ch.cursor}"><b>0${i + 1}</b><span>${copy.nav}</span></button>`;
+    const nodeCard = (n) => `
+      <button type="button" class="ng-node" data-nid="${n.id}" data-cursor="TRACE">
+        <span class="ng-port" aria-hidden="true"></span>
+        <span class="ng-node-code">${n.code}</span>
+        <div class="ng-node-title">${n.title}</div>
+        <div class="ng-node-sub">${n.sub}</div>
+      </button>
+    `;
+
+    wrap.innerHTML = `
+      <div class="ng-stage">
+        <div class="ng-canvas" id="ng-canvas">
+          <svg class="ng-wires" id="ng-wires" aria-hidden="true"></svg>
+          <div class="ng-col ng-col-left">${leftNodes.map(nodeCard).join('')}</div>
+          <div class="ng-hub" id="ng-hub">
+            <div class="ng-hub-title">${g.hubTitle}</div>
+            <div class="ng-hub-sub">${g.hubSub}</div>
+          </div>
+          <div class="ng-col ng-col-right">${rightNodes.map(nodeCard).join('')}</div>
+        </div>
+        <div class="ng-detail-bar">
+          <span class="ng-detail-dot"></span>
+          <span class="ng-detail" id="ng-detail">${g.hint}</span>
+        </div>
+      </div>
+    `;
+
+    const drawWires = () => {
+      const canvas = $('#ng-canvas');
+      const svg = $('#ng-wires');
+      const hub = $('#ng-hub');
+      if (!canvas || !svg || !hub || window.innerWidth <= 1024) return;
+      const cr = canvas.getBoundingClientRect();
+      const hr = hub.getBoundingClientRect();
+      svg.setAttribute('viewBox', `0 0 ${cr.width} ${cr.height}`);
+
+      const paths = [];
+      $$('.ng-node', canvas).forEach((node) => {
+        const nr = node.getBoundingClientRect();
+        const isLeft = node.closest('.ng-col-left') !== null;
+        const x1 = isLeft ? nr.right - cr.left : hr.right - cr.left;
+        const y1 = isLeft ? nr.top + nr.height / 2 - cr.top : hr.top + hr.height / 2 - cr.top;
+        const x2 = isLeft ? hr.left - cr.left : nr.left - cr.left;
+        const y2 = isLeft ? hr.top + hr.height / 2 - cr.top : nr.top + nr.height / 2 - cr.top;
+        const cx = (x1 + x2) / 2;
+        const d = `M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}`;
+        paths.push(`<path class="ng-wire" data-for="${node.dataset.nid}" d="${d}"/>`);
+        paths.push(`<path class="ng-pulse" data-for="${node.dataset.nid}" d="${d}"/>`);
+      });
+      svg.innerHTML = paths.join('');
+    };
+
+    requestAnimationFrame(drawWires);
+    window.addEventListener('resize', drawWires, { passive: true });
+
+    const detailEl = $('#ng-detail');
+    const selectNode = (nid) => {
+      const item = g.nodes.find((n) => n.id === nid);
+      $$('.ng-node', wrap).forEach((el) => el.classList.toggle('active', el.dataset.nid === nid));
+      $$('.ng-wire', wrap).forEach((w) => w.classList.toggle('active', w.dataset.for === nid));
+      if (detailEl && item) detailEl.textContent = item.detail;
+    };
+
+    $$('.ng-node', wrap).forEach((btn) => {
+      btn.addEventListener('mouseenter', () => selectNode(btn.dataset.nid));
+      btn.addEventListener('click', () => selectNode(btn.dataset.nid));
+    });
+  }
+
+  /* ── PATTERN 1: KINETIC EDITORIAL ROWS (DOSSIER) ── */
+  function renderDossier(lang) {
+    const list = $('#krows-list');
+    const floater = $('#krows-float');
+    const floatImg = floater && floater.querySelector('img');
+    if (!list || !DATA.dossier) return;
+
+    const playLabel = lang === 'fa' ? 'پخش ویدیو ↗' : 'PLAY VIDEO ↗';
+    const openLabel = lang === 'fa' ? 'مشاهده آنلاین ↗' : 'VISIT LIVE ↗';
+
+    list.innerHTML = DATA.dossier
+      .map((item) => {
+        const copy = item[lang];
+        const actions = [];
+        if (item.videoId) {
+          actions.push(`<button type="button" class="kr-action js-kr-vid" data-vid="${item.videoId}" data-cursor="PLAY">${playLabel}</button>`);
+        }
+        if (item.url) {
+          actions.push(`<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="kr-action" data-cursor="OPEN">${openLabel}</a>`);
+        }
+        return `
+          <article class="krow" data-poster="${item.poster}">
+            <button type="button" class="krow-trigger" aria-expanded="false" data-cursor="VIEW">
+              <span class="kr-num">${copy.num}</span>
+              <span class="kr-title">${copy.title}</span>
+              <span class="kr-role">${copy.role}</span>
+              <span class="kr-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="krow-body">
+              <div class="krow-inner">
+                <div class="krow-content">
+                  <p class="krow-desc">${copy.detail}</p>
+                  ${actions.length ? `<div class="krow-actions">${actions.join('')}</div>` : ''}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
       })
       .join('');
 
-    $$('.step-btn', tabsEl).forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.step);
-        if (idx === activeStep) return;
-        activeStep = idx;
-        renderResumeStage(I18N.getLang(), true);
+    const xTo = hasGSAP && floater ? gsap.quickTo(floater, 'left', { duration: 0.35, ease: 'power3.out' }) : null;
+    const yTo = hasGSAP && floater ? gsap.quickTo(floater, 'top', { duration: 0.35, ease: 'power3.out' }) : null;
+
+    $$('.krow', list).forEach((row) => {
+      const trigger = row.querySelector('.krow-trigger');
+      trigger.addEventListener('click', () => {
+        const wasOpen = row.classList.contains('open');
+        $$('.krow.open', list).forEach((r) => {
+          r.classList.remove('open');
+          r.querySelector('.krow-trigger').setAttribute('aria-expanded', 'false');
+        });
+        if (!wasOpen) {
+          row.classList.add('open');
+          trigger.setAttribute('aria-expanded', 'true');
+        }
       });
+
+      if (!isTouch && !reduceMotion && floater && floatImg) {
+        row.addEventListener('pointerenter', (e) => {
+          if (e.pointerType !== 'mouse' || window.innerWidth <= 1024) return;
+          floatImg.src = row.dataset.poster;
+          floater.classList.add('show');
+        });
+        row.addEventListener('pointermove', (e) => {
+          if (e.pointerType !== 'mouse' || window.innerWidth <= 1024) return;
+          if (xTo && yTo) {
+            xTo(e.clientX + (document.documentElement.dir === 'rtl' ? -180 : 180));
+            yTo(e.clientY);
+          }
+        });
+        row.addEventListener('pointerleave', () => {
+          floater.classList.remove('show');
+        });
+      }
     });
 
-    if (fillEl) fillEl.style.width = `${((activeStep + 1) / total) * 100}%`;
-
-    const ch = DATA.chapters[activeStep];
-    const copy = ch[lang];
-    const playLabel = lang === 'fa' ? 'پخش ویدیو ↗' : 'PLAY VIDEO ↗';
-    const openLabel = lang === 'fa' ? 'مشاهده آنلاین ↗' : 'VISIT LIVE ↗';
-    const prevLabel = lang === 'fa' ? '← مرحله قبل' : '← PREV';
-    const nextLabel = lang === 'fa' ? 'مرحله بعد →' : 'NEXT →';
-
-    const buildStageHTML = () => {
-      const groupsHtml = copy.blocks
-        .map(
-          (b) => `
-            <div class="stage-group">
-              <div class="stage-group-title">${b.label}</div>
-              <div class="stage-pills">
-                ${b.items.map((item) => `<span class="stage-pill">${item}</span>`).join('')}
-              </div>
-            </div>
-          `
-        )
-        .join('');
-
-      const hlHtml = copy.highlights
-        .map((h) => {
-          const actions = [];
-          if (h.videoId) {
-            actions.push(`<button type="button" class="stage-hl-action js-ch-vid" data-vid="${h.videoId}" data-cursor="PLAY">${playLabel}</button>`);
-          }
-          if (h.url) {
-            actions.push(`<a href="${h.url}" target="_blank" rel="noopener noreferrer" class="stage-hl-action" data-cursor="OPEN">${openLabel}</a>`);
-          }
-          return `
-            <div class="stage-hl-card">
-              <div class="stage-hl-name">${h.name}</div>
-              <p class="stage-hl-desc">${h.desc}</p>
-              ${actions.length ? `<div class="stage-hl-actions">${actions.join('')}</div>` : ''}
-            </div>
-          `;
-        })
-        .join('');
-
-      stageEl.innerHTML = `
-        <div class="stage-watermark" aria-hidden="true">0${activeStep + 1}</div>
-        <div class="stage-top">
-          <div class="stage-code">${ch.code}</div>
-          <h3 class="stage-title">${copy.title}</h3>
-          <p class="stage-lead">${copy.lead}</p>
-        </div>
-        <div class="stage-groups">${groupsHtml}</div>
-        <div class="stage-hl">
-          <div class="stage-hl-head">${copy.highlightsTitle}</div>
-          <div class="stage-hl-row">${hlHtml}</div>
-        </div>
-        <div class="stage-footer">
-          <div class="stage-counter">STEP <b>0${activeStep + 1}</b> / 0${total}</div>
-          <div class="stage-nav">
-            <button type="button" class="stage-nav-btn js-step-prev" data-cursor="PREV">${prevLabel}</button>
-            <button type="button" class="stage-nav-btn js-step-next" data-cursor="NEXT">${nextLabel}</button>
-          </div>
-        </div>
-      `;
-
-      $$('.js-ch-vid', stageEl).forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const p = DATA.projects.find((item) => item.id === btn.dataset.vid);
-          if (!p || !p.video || !VIDEO) return;
-          VIDEO.open({
-            video: p.video,
-            poster: p.poster,
-            youtubeId: p.youtubeId,
-            ratio: p.ratio,
-            title: p[I18N.getLang()].title
-          });
+    $$('.js-kr-vid', list).forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = DATA.projects.find((item) => item.id === btn.dataset.vid);
+        if (!p || !p.video || !VIDEO) return;
+        VIDEO.open({
+          video: p.video,
+          poster: p.poster,
+          youtubeId: p.youtubeId,
+          ratio: p.ratio,
+          title: p[I18N.getLang()].title
         });
       });
-
-      const prevBtn = stageEl.querySelector('.js-step-prev');
-      const nextBtn = stageEl.querySelector('.js-step-next');
-      if (prevBtn) {
-        prevBtn.addEventListener('click', () => {
-          activeStep = (activeStep - 1 + total) % total;
-          renderResumeStage(I18N.getLang(), true);
-        });
-      }
-      if (nextBtn) {
-        nextBtn.addEventListener('click', () => {
-          activeStep = (activeStep + 1) % total;
-          renderResumeStage(I18N.getLang(), true);
-        });
-      }
-
-      if (hasGSAP && !reduceMotion && animate) {
-        const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
-        tl.fromTo('.stage-watermark', { x: 28, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.65 }, 0)
-          .fromTo('.stage-top > *', { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.55, stagger: 0.06 }, 0.04)
-          .fromTo('.stage-pill', { y: 12, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.45, stagger: 0.025 }, 0.14)
-          .fromTo('.stage-hl-card', { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5, stagger: 0.05 }, 0.22);
-      }
-    };
-
-    if (hasGSAP && !reduceMotion && animate && stageEl.children.length) {
-      gsap.to(stageEl.children, {
-        y: -10,
-        autoAlpha: 0,
-        duration: 0.18,
-        ease: 'power2.in',
-        onComplete: buildStageHTML
-      });
-    } else {
-      buildStageHTML();
-    }
+    });
   }
 
   function setupHorizontalScroll() {
@@ -333,7 +432,9 @@
   function renderAllDynamic(lang) {
     renderAboutStatement(lang);
     renderWorks(lang);
-    renderResumeStage(lang, false);
+    renderBento(lang);
+    renderNodeGraph(lang);
+    renderDossier(lang);
     renderPipeline(lang);
     if (window.ScrollTrigger) setTimeout(() => ScrollTrigger.refresh(), 120);
   }
