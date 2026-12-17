@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آرشیو پروژه‌ها — مانی خلیلی (CGIMANI)</title>
+<meta name="description" content="آرشیو کامل پروژه‌های مانی خلیلی — ویدیوهای واقعی CGI/VFX قابل پخش مستقیم، وب‌اپلیکیشن‌ها و پروژه‌های معماری.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/works.css?v=6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23000'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='%23ff1a1a' font-family='Arial Black'>C</text></svg>">
+</head>
+<body class="archive-page">
+
+<div class="cursor-dot"></div>
+<div class="cursor-ring"><span class="cursor-label"></span></div>
+<div class="noise"></div>
+<div class="scanline"></div>
+
+<header id="nav">
+  <a href="index.html" class="logo glitch" data-text="CGIMANI">CGIMANI<span class="logo-dot">.</span></a>
+  <nav class="nav-links" aria-label="Primary navigation">
+    <a href="index.html" class="nav-link"><span>01</span><em data-t="nav.home" style="font-style:normal">خانه</em></a>
+    <a href="works.html" class="nav-link" aria-current="page"><span>02</span><em data-t="nav.archive" style="font-style:normal">آرشیو کامل</em></a>
+    <a href="index.html#process" class="nav-link"><span>03</span><em data-t="nav.process" style="font-style:normal">پایپ‌لاین</em></a>
+    <a href="index.html#contact" class="nav-link"><span>04</span><em data-t="nav.contact" style="font-style:normal">تماس</em></a>
+  </nav>
+  <div class="nav-right">
+    <div class="lang-toggle" role="group" aria-label="Language switcher">
+      <button type="button" class="lang-btn active" data-lang="fa">FA</button>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+    </div>
+    <a href="index.html#contact" class="btn-magnetic nav-cta"><span class="btn-inner" data-t="nav.cta">شروع همکاری</span></a>
+    <button type="button" class="nav-burger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<nav id="mobile-menu" aria-label="Mobile navigation" aria-hidden="true">
+  <a href="index.html" class="mm-link" data-t="nav.home">خانه</a>
+  <a href="works.html" class="mm-link" data-t="nav.archive">آرشیو کامل</a>
+  <a href="index.html#process" class="mm-link" data-t="nav.process">پایپ‌لاین</a>
+  <a href="index.html#contact" class="mm-link" data-t="nav.contact">تماس</a>
+</nav>
+
+<section class="arc-head">
+  <div class="arc-head-inner">
+    <div class="arc-eyebrow"><span class="pulse-dot"></span><span data-t="archive.eyebrow">آرشیو کامل — ویدیوهای مستقیم بدون فیلترشکن + پروژه‌های وب و معماری</span></div>
+    <h1 class="arc-title" data-t="archive.title">آرشیو پروژه‌ها</h1>
+    <p class="arc-sub" data-t="archive.sub">مجموعه کامل ویدیوهای واقعی VFX (مستقیماً از کانال @cgimani با پخش محلی)، پروژه‌های مهندسی وب و کارهای صنعتی/معماری مانی خلیلی.</p>
+    <div class="arc-meta">
+      <div><span data-t="archive.m1">پروژه‌ها</span><b>11</b></div>
+      <div><span data-t="archive.m2">تخصص‌ها</span><b>WEB · CGI · ARCH</b></div>
+      <div><span data-t="archive.m3">پخش ویدیو</span><b>DIRECT MP4</b></div>
+      <div><span data-t="archive.m4">وضعیت</span><b style="color:var(--red)" data-t="archive.status">آماده همکاری</b></div>
+    </div>
+  </div>
+</section>
+
+<div class="filter-bar">
+  <div class="filters" role="group" aria-label="Filter projects">
+    <span class="filter-label" data-t="archive.filter">فیلتر</span>
+    <button type="button" class="filter active" data-filter="all" aria-pressed="true"><span data-t="archive.fAll">همه</span><sup>11</sup></button>
+    <button type="button" class="filter" data-filter="vfx" aria-pressed="false"><span data-t="archive.fVfx">CGI و VFX</span><sup>7</sup></button>
+    <button type="button" class="filter" data-filter="web" aria-pressed="false"><span data-t="archive.fWeb">وب و نرم‌افزار</span><sup>3</sup></button>
+    <button type="button" class="filter" data-filter="arch" aria-pressed="false"><span data-t="archive.fArch">معماری و صنعتی</span><sup>2</sup></button>
+  </div>
+  <div class="arc-count"><span data-t="archive.showing">نمایش</span> <b id="arc-showing">11</b> / 11</div>
+</div>
+
+<main class="archive-grid" id="grid"></main>
+
+<section class="arc-cta">
+  <div>
+    <h2 data-t="archive.ctaTitle">پروژه بعدی شما؟ <span>بیایید بسازیم.</span></h2>
+    <p data-t="archive.ctaSub">آماده همکاری در پروژه‌های وب سه‌بعدی، CGI/VFX تبلیغاتی، معماری و همکاری‌های B2B.</p>
+  </div>
+  <a href="https://t.me/gimani_pv" target="_blank" rel="noopener noreferrer" class="btn-magnetic btn-primary" data-cursor="CHAT"><span class="btn-inner">TELEGRAM: @GIMANI_PV ↗</span></a>
+</section>
+
+<footer id="footer">
+  <div class="footer-left" data-t="footer.copy">© ۲۰۲۶ مانی خلیلی (CGIMANI) — تمامی حقوق محفوظ است</div>
+  <div class="footer-mid"><span data-t="footer.time">ساعت محلی</span> <span id="clock">00:00:00</span></div>
+  <a href="#" class="footer-top btn-magnetic" data-cursor="UP"><span class="btn-inner" data-t="footer.top">بازگشت به بالا ↑</span></a>
+</footer>
+
+<div id="video-modal" class="vmodal" aria-hidden="true">
+  <div class="vmodal-backdrop" data-close></div>
+  <div class="vmodal-frame" role="dialog" aria-modal="true" aria-label="Video player">
+    <div class="vmodal-bar">
+      <div class="vmodal-meta">
+        <span class="vmodal-rec"></span>
+        <span class="vmodal-label" data-t="modal.playing">در حال پخش</span>
+        <span class="vmodal-tag">DIRECT MP4</span>
+      </div>
+      <button class="vmodal-close" type="button" data-close data-cursor="CLOSE" aria-label="Close video">
+        <span class="vc-x"></span><span class="vc-text">ESC</span>
+      </button>
+    </div>
+    <div class="vmodal-video" id="vmodal-video"></div>
+    <div class="vmodal-foot">
+      <span class="vmodal-title" id="vmodal-title">—</span>
+      <a class="vmodal-link" id="vmodal-link" href="#" target="_blank" rel="noopener noreferrer" data-cursor="OPEN" data-t="modal.yt">مشاهده در یوتیوب ↗</a>
+    </div>
+    <span class="vmodal-corner tl"></span><span class="vmodal-corner tr"></span>
+    <span class="vmodal-corner bl"></span><span class="vmodal-corner br"></span>
+  </div>
+</div>
+
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+<script src="js/site-data.js?v=6" defer></script>
+<script src="js/common.js?v=6" defer></script>
+<script src="js/video.js?v=6" defer></script>
+<script src="js/works.js?v=6" defer></script>
+</body>
+</html>

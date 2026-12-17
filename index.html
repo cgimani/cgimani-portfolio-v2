@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مانی خلیلی (CGIMANI) — توسعه‌دهنده خلاق | CGI/VFX و معماری</title>
+<meta name="description" content="پورتفولیوی رسمی مانی خلیلی (CGIMANI) — توسعه‌دهنده خلاق و فرانت‌اند (React, Three.js)، هنرمند CGI/VFX (Blender, Unreal Engine) و طراح معماری.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mani Khalili (CGIMANI) — Creative Developer | CGI/VFX & Architecture">
+<meta property="og:description" content="End-to-end digital, 3D web, CGI/VFX & architectural pipelines by Mani Khalili.">
+<meta property="og:image" content="assets/posters/UY5pbtv-BdQ.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23000'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='%23ff1a1a' font-family='Arial Black'>C</text></svg>">
+</head>
+<body>
+
+<!-- ══════════ PRELOADER ══════════ -->
+<div id="preloader">
+  <div class="pre-center">
+    <div class="pre-logo" data-text="CGIMANI">CGIMANI</div>
+    <div class="pre-tag">MANI KHALILI // INITIALIZING PIPELINE</div>
+    <div class="pre-bar"><span id="pre-bar-fill"></span></div>
+    <div class="pre-count"><span id="pre-count">000</span><em>%</em></div>
+  </div>
+  <div class="pre-corner tl">REACT / THREE.JS / R3F</div>
+  <div class="pre-corner tr">BLENDER / UNREAL ENGINE 5</div>
+  <div class="pre-corner bl">CGI / VFX / DRONE</div>
+  <div class="pre-corner br">CGIMANI.IR</div>
+</div>
+
+<!-- ══════════ CURSOR ══════════ -->
+<div class="cursor-dot"></div>
+<div class="cursor-ring"><span class="cursor-label"></span></div>
+
+<!-- ══════════ SCROLL PROGRESS + OVERLAYS ══════════ -->
+<div id="scroll-progress" aria-hidden="true"></div>
+<div class="noise"></div>
+<div class="scanline"></div>
+
+<!-- ══════════ NAV ══════════ -->
+<header id="nav">
+  <a href="#hero" class="logo glitch" data-text="CGIMANI">CGIMANI<span class="logo-dot">.</span></a>
+  <nav class="nav-links" aria-label="Primary navigation">
+    <a href="#about" class="nav-link"><span>01</span><em data-t="nav.about" style="font-style:normal">درباره من</em></a>
+    <a href="#works" class="nav-link"><span>02</span><em data-t="nav.works" style="font-style:normal">پروژه‌ها</em></a>
+    <a href="#skills" class="nav-link"><span>03</span><em data-t="nav.skills" style="font-style:normal">مهارت‌ها و رزومه</em></a>
+    <a href="#process" class="nav-link"><span>04</span><em data-t="nav.process" style="font-style:normal">سوابق و پایپ‌لاین</em></a>
+    <a href="works.html" class="nav-link"><span>↗</span><em data-t="nav.archive" style="font-style:normal">آرشیو کامل</em></a>
+  </nav>
+  <div class="nav-right">
+    <div class="lang-toggle" role="group" aria-label="Language switcher">
+      <button type="button" class="lang-btn active" data-lang="fa">FA</button>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+    </div>
+    <a href="#contact" class="btn-magnetic nav-cta"><span class="btn-inner" data-t="nav.cta">شروع همکاری</span></a>
+    <button type="button" class="nav-burger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- mobile menu -->
+<nav id="mobile-menu" aria-label="Mobile navigation" aria-hidden="true">
+  <a href="#about" class="mm-link" data-t="nav.about">درباره من</a>
+  <a href="#works" class="mm-link" data-t="nav.works">پروژه‌ها</a>
+  <a href="#skills" class="mm-link" data-t="nav.skills">مهارت‌ها و رزومه</a>
+  <a href="#process" class="mm-link" data-t="nav.process">سوابق و پایپ‌لاین</a>
+  <a href="works.html" class="mm-link" data-t="nav.archive">آرشیو کامل</a>
+  <a href="#contact" class="mm-link" data-t="nav.contact">تماس</a>
+</nav>
+
+<main>
+<!-- ══════════ HERO ══════════ -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-vignette"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span class="pulse-dot"></span><span data-t="hero.eyebrow">مانی خلیلی — توسعه‌دهنده خلاق، CGI/VFX و طراح معماری</span></div>
+    <h1 class="hero-title" aria-label="CGIMANI">
+      <span class="ht-letter">C</span><span class="ht-letter">G</span><span class="ht-letter">I</span><span class="ht-letter">M</span><span class="ht-letter">A</span><span class="ht-letter">N</span><span class="ht-letter">I</span>
+    </h1>
+    <div class="hero-sub">
+      <span class="hs-word" data-t="hero.sub1">وب و سه‌بعدی</span>
+      <span class="hs-x">×</span>
+      <span class="hs-word" data-t="hero.sub2">CGI &amp; VFX</span>
+      <span class="hs-x">×</span>
+      <span class="hs-word" data-t="hero.sub3">معماری</span>
+    </div>
+    <p class="hero-desc" data-t="hero.desc">طراحی و اجرای پایپ‌لاین‌های یکپارچه برای پروژه‌های تجاری، صنعتی و بین‌المللی — از فیلم‌برداری و VFX میدانی تا وب‌اپلیکیشن‌های تعاملی سه‌بعدی با نرخ ۶۰ فریم.</p>
+    <div class="hero-ctas">
+      <button type="button" id="hero-showreel" class="btn-magnetic btn-primary" data-cursor="PLAY"><span class="btn-inner" data-t="hero.cta1">پخش شوریل ↗</span></button>
+      <a href="#works" class="btn-magnetic btn-ghost" data-cursor="VIEW"><span class="btn-inner" data-t="hero.cta2">مشاهده پروژه‌ها</span></a>
+    </div>
+  </div>
+
+  <div class="hero-hud hud-tl">MANI KHALILI // CGIMANI.IR<br>WEBGL · BLENDER · UE5</div>
+  <div class="hero-hud hud-tr">FPS: <span id="fps">60</span><br>RENDER: REALTIME</div>
+  <div class="hero-hud hud-bl">MOVE MOUSE TO ORBIT</div>
+  <div class="hero-scroll"><span></span>SCROLL</div>
+
+  <div class="hero-marquee">
+    <div class="marquee-track">
+      <span>REACT 19 &amp; THREE.JS</span><i>✦</i><span>BLENDER &amp; UNREAL 5</span><i>✦</i><span>ON-LOCATION VFX</span><i>✦</i><span>DRONE &amp; FPV</span><i>✦</i><span>ARCHITECTURE &amp; ARCHVIZ</span><i>✦</i><span>FASTIFY &amp; AI PIPELINES</span><i>✦</i>
+      <span>REACT 19 &amp; THREE.JS</span><i>✦</i><span>BLENDER &amp; UNREAL 5</span><i>✦</i><span>ON-LOCATION VFX</span><i>✦</i><span>DRONE &amp; FPV</span><i>✦</i><span>ARCHITECTURE &amp; ARCHVIZ</span><i>✦</i><span>FASTIFY &amp; AI PIPELINES</span><i>✦</i>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ABOUT ══════════ -->
+<section id="about">
+  <div class="section-head">
+    <span class="sec-index">01</span>
+    <h2 class="sec-title" data-t="about.title">درباره مانی خلیلی</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-big">
+      <p class="about-statement" id="about-statement"></p>
+    </div>
+    <div class="about-side">
+      <div class="about-card tilt">
+        <div class="ac-label" data-t="about.c1Label">// رویکرد معمار سیستم</div>
+        <p data-t="about.c1Body">تمرکز روی پایپ‌لاین‌های End-to-End با دقت بالا در جزئیات بصری و بهینه‌سازی عملکرد (زیر ۵ مگابایت و ۶۰ فریم در وب سه‌بعدی) برای پروژه‌های تجاری و B2B.</p>
+      </div>
+      <div class="about-card tilt">
+        <div class="ac-label" data-t="about.c2Label">// از دوربین تا کد</div>
+        <p data-t="about.c2Body">از فیلم‌برداری با Sony FX3 و هلی‌شات FPV گرفته تا ترکینگ دوربین در Blender، رندر Unreal Engine 5 و پیاده‌سازی وب‌اپلیکیشن با React 19 و Three.js.</p>
+      </div>
+    </div>
+  </div>
+  <div class="stats-row">
+    <div class="stat"><div class="stat-num"><span class="counter" data-target="6">0</span>+</div><div class="stat-label" data-t="about.s1">سال تجربه CGI و ویدیو</div></div>
+    <div class="stat"><div class="stat-num"><span class="counter" data-target="4">0</span>+</div><div class="stat-label" data-t="about.s2">سال فیلم‌برداری و پهپاد</div></div>
+    <div class="stat"><div class="stat-num"><span class="counter" data-target="4">0</span></div><div class="stat-label" data-t="about.s3">حوزه تخصصی یکپارچه</div></div>
+    <div class="stat"><div class="stat-num"><span class="counter" data-target="60">0</span>FPS</div><div class="stat-label" data-t="about.s4">هدف پرفورمنس وب سه‌بعدی</div></div>
+  </div>
+</section>
+
+<!-- ══════════ WORKS (HORIZONTAL SCROLL) ══════════ -->
+<section id="works">
+  <div class="works-pin">
+    <div class="section-head works-head">
+      <span class="sec-index">02</span>
+      <h2 class="sec-title" data-t="works.title">پروژه‌های شاخص</h2>
+      <div class="sec-line"></div>
+      <div class="works-progress"><span id="works-bar"></span></div>
+      <div class="works-hint"><span class="wh-dot"></span><span data-t="works.hint">کلیک برای پخش مستقیم</span></div>
+    </div>
+
+    <div class="works-track" id="works-track"></div>
+  </div>
+</section>
+
+<!-- ══════════ MINIMAL ANIMATED STEP-BY-STEP RESUME STAGE ══════════ -->
+<section id="skills">
+  <div class="section-head">
+    <span class="sec-index">03</span>
+    <h2 class="sec-title" data-t="skills.title">تخصص‌ها و مهارت‌ها به تفکیک حوزه</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="stepper-bar">
+    <div class="stepper-tabs" id="stepper-tabs" role="tablist" aria-label="Resume steps"></div>
+    <div class="stepper-track"><span class="stepper-fill" id="stepper-fill"></span></div>
+  </div>
+  <div class="resume-stage-wrap">
+    <div class="resume-stage" id="resume-stage" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ══════════ EXPERIENCE & PIPELINE (GLOWING TIMELINE) ══════════ -->
+<section id="process">
+  <div class="section-head">
+    <span class="sec-index">04</span>
+    <h2 class="sec-title" data-t="process.title">سوابق اجرایی و پایپ‌لاین</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="process-wrap">
+    <div class="process-line"><span id="process-line-fill"></span></div>
+    <div class="process-steps" id="process-steps"></div>
+  </div>
+</section>
+
+<!-- ══════════ CONTACT (THREE.JS VORTEX) ══════════ -->
+<section id="contact">
+  <canvas id="contact-canvas"></canvas>
+  <div class="contact-inner">
+    <div class="contact-eyebrow"><span class="pulse-dot"></span><span data-t="contact.eyebrow">لنگرود، گیلان · آماده همکاری تجاری، ریموت و بین‌المللی B2B</span></div>
+    <h2 class="contact-title">
+      <span class="ct-line" data-t="contact.line1">پروژه بعدی را</span>
+      <span class="ct-line red" data-t="contact.line2">با هم بسازیم</span>
+    </h2>
+    <a href="https://t.me/gimani_pv" target="_blank" rel="noopener noreferrer" class="btn-magnetic btn-primary btn-huge" data-cursor="CHAT"><span class="btn-inner">TELEGRAM: @GIMANI_PV ↗</span></a>
+    <div class="socials">
+      <a href="https://www.youtube.com/@cgimani" target="_blank" rel="noopener noreferrer" class="social-link" data-cursor="↗">YOUTUBE (@CGIMANI)</a>
+      <a href="https://cgimani.ir" target="_blank" rel="noopener noreferrer" class="social-link" data-cursor="↗">CGIMANI.IR</a>
+      <a href="https://poolad-sazeh.com" target="_blank" rel="noopener noreferrer" class="social-link" data-cursor="↗">POOLAD SAZEH</a>
+      <a href="https://fatemehshafiee.com" target="_blank" rel="noopener noreferrer" class="social-link" data-cursor="↗">FATEMEH SHAFIEE</a>
+      <button type="button" id="print-cv" class="social-link" data-cursor="PDF" data-t="contact.print">ذخیره / چاپ رزومه (PDF)</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ══════════ CINEMATIC NATIVE MP4 VIDEO LIGHTBOX ══════════ -->
+<div id="video-modal" class="vmodal" aria-hidden="true">
+  <div class="vmodal-backdrop" data-close></div>
+  <div class="vmodal-frame" role="dialog" aria-modal="true" aria-label="Video player">
+    <div class="vmodal-bar">
+      <div class="vmodal-meta">
+        <span class="vmodal-rec"></span>
+        <span class="vmodal-label" data-t="modal.playing">در حال پخش</span>
+        <span class="vmodal-tag">DIRECT MP4</span>
+      </div>
+      <button class="vmodal-close" type="button" data-close data-cursor="CLOSE" aria-label="Close video">
+        <span class="vc-x"></span><span class="vc-text">ESC</span>
+      </button>
+    </div>
+
+    <div class="vmodal-video" id="vmodal-video"></div>
+
+    <div class="vmodal-foot">
+      <span class="vmodal-title" id="vmodal-title">—</span>
+      <a class="vmodal-link" id="vmodal-link" href="#" target="_blank" rel="noopener noreferrer" data-cursor="OPEN" data-t="modal.yt">مشاهده در یوتیوب ↗</a>
+    </div>
+
+    <span class="vmodal-corner tl"></span><span class="vmodal-corner tr"></span>
+    <span class="vmodal-corner bl"></span><span class="vmodal-corner br"></span>
+  </div>
+</div>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer id="footer">
+  <div class="footer-left" data-t="footer.copy">© ۲۰۲۶ مانی خلیلی (CGIMANI) — تمامی حقوق محفوظ است</div>
+  <div class="footer-mid"><span data-t="footer.time">ساعت محلی</span> <span id="clock">00:00:00</span></div>
+  <a href="#hero" class="footer-top btn-magnetic" data-cursor="UP"><span class="btn-inner" data-t="footer.top">بازگشت به بالا ↑</span></a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.149.0/three.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+<script src="js/site-data.js?v=7" defer></script>
+<script src="js/common.js?v=7" defer></script>
+<script src="js/video.js?v=7" defer></script>
+<script src="js/main.js?v=7" defer></script>
+</body>
+</html>
