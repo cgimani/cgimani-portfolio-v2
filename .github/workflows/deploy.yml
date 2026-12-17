@@ -65,6 +65,6 @@ jobs:
           find /var/www/cgimani.ir -type f -exec chmod 644 {} +
           nginx -t
           systemctl is-active --quiet nginx
-          STATUS=$(curl -s -o /dev/null -w "%{http_code}" -H "Host: cgimani.ir" http://127.0.0.1/)
-          echo "Live smoke test HTTP status for cgimani.ir: $STATUS"
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" --resolve cgimani.ir:443:127.0.0.1 https://cgimani.ir/)
+          echo "Live HTTPS smoke test status for cgimani.ir: $STATUS"
           test "$STATUS" = "200"
