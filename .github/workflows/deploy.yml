@@ -40,38 +40,31 @@ jobs:
           echo "All JavaScript files passed syntax validation."
 
   deploy:
-    name: Deploy to 87.248.156.234 (cgimani.ir)
+    name: Deploy to cgimani.ir (Self-Hosted Runner)
     needs: validate
     if: github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, cgimani-server]
     steps:
-      - name: Configure SSH deploy key
-        run: |
-          mkdir -p ~/.ssh
-          chmod 700 ~/.ssh
-          printf '%s\n' "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/deploy_key
-          chmod 600 ~/.ssh/deploy_key
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Pull latest main on server, set permissions & run smoke test
+      - name: Sync site files to /var/www/cgimani.ir
         run: |
-          ssh -i ~/.ssh/deploy_key \
-            -p "${{ secrets.DEPLOY_PORT }}" \
-            -o BatchMode=yes \
-            -o IdentitiesOnly=yes \
-            -o ConnectTimeout=20 \
-            -o ServerAliveInterval=15 \
-            -o StrictHostKeyChecking=accept-new \
-            "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" '
-            set -e
-            cd /var/www/cgimani.ir
-            git fetch --depth 1 origin main
-            git reset --hard origin/main
-            chown -R www-data:www-data /var/www/cgimani.ir
-            find /var/www/cgimani.ir -type d -exec chmod 755 {} +
-            find /var/www/cgimani.ir -type f -exec chmod 644 {} +
-            nginx -t
-            systemctl is-active --quiet nginx
-            STATUS=$(curl -s -o /dev/null -w "%{http_code}" -H "Host: cgimani.ir" http://127.0.0.1/)
-            echo "Live smoke test HTTP status for cgimani.ir: $STATUS"
-            test "$STATUS" = "200"
-          '
+          rsync -av --delete \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='.gitignore' \
+            --exclude='.DS_Store' \
+            ./ /var/www/cgimani.ir/
+
+      - name: Fix permissions, verify Nginx & run live smoke test
+        run: |
+          set -e
+          chown -R www-data:www-data /var/www/cgimani.ir
+          find /var/www/cgimani.ir -type d -exec chmod 755 {} +
+          find /var/www/cgimani.ir -type f -exec chmod 644 {} +
+          nginx -t
+          systemctl is-active --quiet nginx
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" -H "Host: cgimani.ir" http://127.0.0.1/)
+          echo "Live smoke test HTTP status for cgimani.ir: $STATUS"
+          test "$STATUS" = "200"
